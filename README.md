@@ -8,14 +8,7 @@ An end-to-end data analytics and machine learning project focused on analyzing e
       alt="Open the live dashboard"
       src="https://img.shields.io/badge/Live%20Dashboard-Open%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"
     >
-  </a>
-  &nbsp;
-  <a href="dashboard/dashboard_demo.mp4">
-    <img
-      alt="Watch the full demo"
-      src="https://img.shields.io/badge/Watch%20Full%20Demo-2%3A47-257DE0?style=for-the-badge&logo=googleplay&logoColor=white"
-    >
-  </a>
+
 </p>
 
 ## Dashboard Demo

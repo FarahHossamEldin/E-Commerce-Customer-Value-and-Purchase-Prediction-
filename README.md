@@ -3,18 +3,18 @@
 An end-to-end data analytics and machine learning project focused on analyzing e-commerce customer behavior, identifying purchasing patterns, evaluating customer value, and predicting future purchase outcomes using SQL, Python, and Machine Learning.
 
 <p align="center">
-  <a href="[LIVE_APP_LINK](https://olistcustomerprediction.streamlit.app/predict)"><img alt="Open the live dashboard" src="https://img.shields.io/badge/Live%20dashboard-Open%20app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"></a>
+  <a href="LIVE_APP_LINK"><img alt="Open the live dashboard" src="https://img.shields.io/badge/Live%20dashboard-Open%20app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"></a>
   &nbsp;
-  <a href="demo/dashboard_demo.mp4"><img alt="Watch the demo" src="https://img.shields.io/badge/Demo%20video-2%3A45-257DE0?style=for-the-badge&logo=youtube&logoColor=white"></a>
+  <a href="dashboard/dashboard_demo.mp4"><img alt="Watch the demo" src="https://img.shields.io/badge/Demo%20video-2%3A45-257DE0?style=for-the-badge&logo=youtube&logoColor=white"></a>
 </p>
 
 ## Dashboard Demo
 
-<!-- VIDEO: drag demo/dashboard_demo.mp4 onto this line in the GitHub editor to get a video player here -->
+<!-- VIDEO: drag dashboard/dashboard_demo.mp4 onto this line in the GitHub editor to get a video player here -->
 
 <p align="center">
-  <a href="demo/dashboard_demo.mp4">
-    <img src="demo/dashboard_preview.gif" alt="Dashboard demo: all 9 pages, from the project overview to predicting a new customer" width="850">
+  <a href="dashboard/dashboard_demo.mp4">
+    <img src="dashboard/dashboard_preview.gif" alt="Dashboard demo: all 9 pages, from the project overview to predicting a new customer" width="850">
   </a>
   <br>
   <sub>A quick preview at 5× speed. Click it to watch the full demo with captions (2:45).</sub>
@@ -130,8 +130,7 @@ Only 1.38% of the test customers came back, so XGBoost's precision of 1.64% is *
 ├── notebooks/           1_data_cleaning · 2_EDA · 3_Modelling
 ├── data/processed/      cleaned tables (Parquet) used by the dashboard
 ├── models/              trained pipelines (.pkl) used by the dashboard
-├── dashboard/           streamlit_app.py + requirements.txt
-├── demo/                demo video + preview GIF
+├── dashboard/           streamlit_app.py + requirements.txt + demo video and preview GIF
 ├── docs/                modelling summary, data dictionary
 ├── images/              figures used in this README
 └── .streamlit/          dashboard theme

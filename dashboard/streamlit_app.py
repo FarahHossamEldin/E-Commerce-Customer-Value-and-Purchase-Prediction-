@@ -31,8 +31,12 @@ st.set_page_config(page_title='Olist Customer Analytics', page_icon='🛒', layo
 # =====================================================================
 # 1. SETTINGS
 # =====================================================================
-# Folders next to this file (lowercase names work on Windows and on the Linux server of Streamlit Cloud)
+# The project folder = the folder that has "data" and "models" in it.
+# It is the folder of this file, or the folder above it if this file is inside a folder like "dashboard".
+# (lowercase names work on Windows and on the Linux server of Streamlit Cloud)
 PROJECT_FOLDER = Path(__file__).parent
+if not (PROJECT_FOLDER / 'data').exists():
+    PROJECT_FOLDER = PROJECT_FOLDER.parent
 DATA_FOLDER = PROJECT_FOLDER / 'data' / 'processed' / 'parquet'
 MODELS_FOLDER = PROJECT_FOLDER / 'models'
 

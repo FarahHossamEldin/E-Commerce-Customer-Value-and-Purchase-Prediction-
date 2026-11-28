@@ -3,7 +3,7 @@
 An end-to-end data analytics and machine learning project focused on analyzing e-commerce customer behavior, identifying purchasing patterns, evaluating customer value, and predicting future purchase outcomes using SQL, Python, and Machine Learning.
 
 <p align="center">
-  <a href="[LIVE_APP_LINK](https://olistcustomerprediction.streamlit.app/predict)"><img alt="Open the live dashboard" src="https://img.shields.io/badge/Live%20dashboard-Open%20app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"></a>
+  <a href="https://olistcustomerprediction.streamlit.app/predict"><img alt="Open the live dashboard" src="https://img.shields.io/badge/Live%20dashboard-Open%20app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"></a>
   &nbsp;
   <a href="dashboard/dashboard_demo.mp4"><img alt="Watch the demo" src="https://img.shields.io/badge/Demo%20video-2%3A45-257DE0?style=for-the-badge&logo=youtube&logoColor=white"></a>
 </p>

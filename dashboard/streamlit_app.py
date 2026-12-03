@@ -213,7 +213,9 @@ def customer_behavior():
     behavior = (delivered.assign(days_since_first=days_since_first)
                 .groupby('customer_unique_id')
                 .agg(total_spending=('revenue', 'sum'), total_orders=('order_id', 'nunique'),
-                     max_days_since_first=('days_since_first', 'max'))
+                     max_days_since_first=('days_since_first', 'max'),
+                     # orders less than 1 day apart count as one purchase (one purchase split into two orders)
+                     total_purchases=('days_since_first', 'nunique'))
                 .reset_index())
     # repeat customer = has an order 1 day or more after the first one (same rule as 2_EDA)
     behavior['customer_type'] = 'One-Time Customer'
@@ -865,13 +867,13 @@ def page_customers():
     with left:
         with st.container(border=True):
             log_scale = st.toggle('Log scale', value=True, help='Makes the small groups (2+ orders) visible.')
-            orders_per_customer = behavior['total_orders'].value_counts().sort_index().reset_index()
-            orders_per_customer.columns = ['total_orders', 'customers']
-            fig = px.bar(orders_per_customer, x='total_orders', y='customers', text='customers',
+            purchases_per_customer = behavior['total_purchases'].value_counts().sort_index().reset_index()
+            purchases_per_customer.columns = ['total_purchases', 'customers']
+            fig = px.bar(purchases_per_customer, x='total_purchases', y='customers', text='customers',
                          color_discrete_sequence=[BLUE])
             fig.update_traces(texttemplate='%{text:,}', textposition='outside', cliponaxis=False,
-                              hovertemplate='%{x} orders: %{y:,} customers<extra></extra>')
-            fig.update_layout(title='Number of delivered orders per customer', xaxis_title='Orders',
+                              hovertemplate='%{x} purchases: %{y:,} customers<extra></extra>')
+            fig.update_layout(title='Number of purchases per customer', xaxis_title='Purchases',
                               yaxis_title='Customers', xaxis_dtick=1, yaxis_type='log' if log_scale else 'linear')
             show_chart(fig, height=400)
     with right:

@@ -103,6 +103,10 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .hero p { font-size: 1.08rem; opacity: 0.92; max-width: 820px; margin: 0 0 1.2rem 0; }
 .tag { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
        border-radius: 999px; padding: 0.25rem 0.8rem; margin: 0 0.35rem 0.35rem 0; font-size: 0.82rem; font-weight: 500; }
+.tag.step { background: rgba(255,255,255,0.92); border-color: transparent; color: #0e3d7e; font-weight: 600; }
+.tag-row { margin-top: 0.8rem; }
+.tag-label { display: block; margin-bottom: 0.4rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+             text-transform: uppercase; opacity: 0.75; }
 
 .kpi-grid { display: grid; gap: 0.9rem; margin-bottom: 1.4rem; }
 .kpi-card { background: white; border: 1px solid rgba(11,11,11,0.08); border-radius: 14px; padding: 1rem 1.15rem;
@@ -568,8 +572,17 @@ def page_overview():
         <p>An end-to-end project on about 100,000 orders from Olist, the largest marketplace in Brazil.
            We clean the data, explore how customers buy, and build machine learning models that predict
            which first-time customers will come back.</p>
-        <span class="tag">Python & Pandas</span><span class="tag">Data Cleaning</span><span class="tag">EDA</span>
-        <span class="tag">Scikit-learn & XGBoost</span><span class="tag">Plotly</span><span class="tag">Streamlit</span>
+        <div class="tag-row"><span class="tag-label">Tools & libraries</span>
+            <span class="tag">SQL (SQLite)</span><span class="tag">Python</span><span class="tag">Pandas</span>
+            <span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span>
+            <span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Joblib</span>
+            <span class="tag">Plotly</span><span class="tag">Streamlit</span></div>
+        <div class="tag-row"><span class="tag-label">What we did</span>
+            <span class="tag step">Data Cleaning</span><span class="tag step">SQL Analysis</span>
+            <span class="tag step">EDA</span><span class="tag step">Data Visualization</span>
+            <span class="tag step">Feature Engineering</span><span class="tag step">Machine Learning Modelling</span>
+            <span class="tag step">Model Evaluation</span><span class="tag step">Interactive Dashboard</span>
+            <span class="tag step">Deployment</span></div>
     </div>""", unsafe_allow_html=True)
 
     kpi_cards([
@@ -664,7 +677,7 @@ Only information about the **first order**, known at the moment of the predictio
 
     section('Key findings at a glance')
     kpi_cards([
-        ('Customers buy once', f"{100 - k['repeat_pct']:.0f}%", 'of customers never came back'),
+        ('Customers buy once', f"{100 - k['repeat_pct']:.1f}%", 'of customers never came back'),
         ('Peak month', 'Nov 2017', 'Black Friday, about 7,300 orders'),
         ('Late delivery hurts', '−2 ★', 'average review 4.29 → 2.27'),
         ('São Paulo', '42%', 'of all customers live in SP'),
@@ -876,7 +889,7 @@ def page_customers():
                               yaxis_title='R$', yaxis_range=[0, compare['value'].max() * 1.2])
             show_chart(fig, height=436)
 
-    finding(f"About <b>{one_time['percentage']:.0f}%</b> of customers bought only once. Repeat customers spend about "
+    finding(f"<b>{one_time['percentage']:.1f}%</b> of customers bought only once. Repeat customers spend about "
             "twice as much in total, but only because they place more orders: <b>per order</b> they spend about "
             "the same as one-time customers.")
 

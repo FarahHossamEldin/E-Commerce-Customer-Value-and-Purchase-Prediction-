@@ -92,8 +92,8 @@ This project aims to answer five key business questions:
 
 | Step | Notebook | What we did |
 |---|---|---|
-| 1. SQL analysis | [`SQL/SQL_Analysis.ipynb`](SQL/SQL_Analysis.ipynb) | Relational database and business queries |
-| 2. Data cleaning | [`notebooks/1_data_cleaning.ipynb`](notebooks/1_data_cleaning.ipynb) | Duplicates, missing values, data types, outliers; saved as Parquet |
+| 1. Data cleaning | [`notebooks/1_data_cleaning.ipynb`](notebooks/1_data_cleaning.ipynb) | Duplicates, missing values, data types, outliers; saved as Parquet |
+| 2. SQL analysis | [`SQL/SQL_Analysis.ipynb`](SQL/SQL_Analysis.ipynb) | Loads the cleaned tables into SQLite and answers 10 business questions |
 | 3. EDA | [`notebooks/2_EDA.ipynb`](notebooks/2_EDA.ipynb) | Sales, customers, products, delivery, reviews, payments, repeat purchase |
 | 4. Modelling | [`notebooks/3_Modelling.ipynb`](notebooks/3_Modelling.ipynb) | 5 classification models to predict a repeat purchase within 90 days |
 | 5. Dashboard | [`dashboard/streamlit_app.py`](dashboard/streamlit_app.py) | 9-page interactive Streamlit + Plotly dashboard |

@@ -119,13 +119,13 @@ This project aims to answer five key business questions:
 
 | Model | Precision | Recall | F1 | Customers flagged |
 |---|---:|---:|---:|---:|
-| **XGBoost** (best) | **1.64%** | 54.3% | **3.19%** | 46% |
-| SVC | 1.55% | 67.3% | 3.03% | 60% |
-| Logistic Regression | 1.51% | 60.6% | 2.94% | 55% |
-| Random Forest | 1.53% | 36.1% | 2.93% | 33% |
-| Decision Tree | 1.47% | 56.7% | 2.87% | 53% |
+| **XGBoost** (best) | **1.64%** | 54.3% | **0.032** | 46% |
+| SVC | 1.55% | 67.3% | 0.030 | 60% |
+| Logistic Regression | 1.51% | 60.6% | 0.029 | 55% |
+| Random Forest | 1.53% | 36.1% | 0.029 | 33% |
+| Decision Tree | 1.47% | 56.7% | 0.029 | 53% |
 
-Only 1.38% of the test customers came back, so XGBoost's precision of 1.64% is **about 19% better than random guessing**.
+Only 1.38% of the test customers came back, so XGBoost's precision of 1.64% is about 19% better than random guessing, but this gap is small (95% confidence interval about 1.34% to 1.95%). **Ranked by score, the model is clearly useful:** of the 10% of test customers with the highest XGBoost scores, **2.39%** came back, **1.7 times** the random rate.
 
 **Conclusion:** five very different models reach almost the same F1, so the limit is the data, not the algorithm. The first order carries very little information about whether a customer will return. The model is useful only for **cheap actions**, like a follow-up email or a small coupon, and the clearest business lever is **fast, on-time delivery**. See [`docs/Modelling_Summary.pdf`](docs/Modelling_Summary.pdf) for details.
 

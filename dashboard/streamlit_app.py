@@ -683,7 +683,7 @@ Only information about the **first order**, known at the moment of the predictio
         ('Peak month', 'Nov 2017', 'Black Friday, about 7,300 orders'),
         ('Late delivery hurts', '−2 ★', 'average review 4.29 → 2.27'),
         ('São Paulo', '42%', 'of all customers live in SP'),
-        ('Best model', 'XGBoost', '19% better than random guessing'),
+        ('Best model', 'XGBoost', 'its top 10% customers come back 1.7x more often'),
     ])
 
     section('Explore the dashboard')
@@ -1329,7 +1329,10 @@ def page_model_results():
     finding(f"<b>XGBoost is the best model</b>: the highest F1 and precision, about "
             f"{best['better_than_random_pct']:.0f}% better than random. <b>SVC</b> finds the most returners (67%) but "
             "flags 60% of all customers, and <b>Random Forest</b> flags the fewest (33%) but finds only 36%. "
-            "Every model is just above the dashed line, which means it is only a little better than random guessing.")
+            "Every model is just above the dashed line, which means it is only a little better than random guessing, "
+            "and the precision gap is small (95% confidence interval about 1.34% to 1.95% vs 1.38% at random). "
+            "<b>Ranked by score</b>, XGBoost is clearly better: of the 10% of test customers with the highest scores, "
+            "2.39% came back, <b>1.7 times</b> the random rate.")
 
     left, right = st.columns(2, gap='medium')
     with left:

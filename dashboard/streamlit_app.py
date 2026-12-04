@@ -876,6 +876,10 @@ def page_customers():
             fig.update_layout(title='Number of purchases per customer', xaxis_title='Purchases',
                               yaxis_title='Customers', xaxis_dtick=1, yaxis_type='log' if log_scale else 'linear')
             show_chart(fig, height=400)
+            no_delivery = k['customers'] - len(behavior)
+            st.caption(f'Delivered orders only: {len(behavior):,} customers with at least one delivered order. '
+                       f'{no_delivery:,} customers had no delivered order and are not shown. '
+                       'Orders less than 1 day apart count as one purchase.')
     with right:
         with st.container(border=True):
             compare = types.reset_index().melt(id_vars='customer_type',

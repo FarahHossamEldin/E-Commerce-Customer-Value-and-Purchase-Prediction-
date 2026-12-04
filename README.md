@@ -85,6 +85,7 @@ This project aims to answer five key business questions:
 - **Total Columns:** 52
 
 ![Database Schema](images/olist_tables_overview.png)
+![Database Schema](images/olist_erd.png)
 
 **Note:** Yellow dots indicate join keys (columns used to link tables together).
 

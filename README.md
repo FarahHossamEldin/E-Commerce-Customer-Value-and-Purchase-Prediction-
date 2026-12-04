@@ -83,9 +83,9 @@ This project aims to answer five key business questions:
 - **Period:** 2016–2018
 - **Format:** 9 CSV files
 - **Total Columns:** 52
-
-![Database Schema](images/olist_tables_overview.png)
+  
 ![Database Schema](images/olist_erd.png)
+![Database Schema](images/olist_tables_overview.png)
 
 **Note:** Yellow dots indicate join keys (columns used to link tables together).
 

@@ -86,7 +86,7 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 html, body, [class*="css"], .stMarkdown, button, input { font-family: 'Inter', system-ui, sans-serif; }
-.block-container { padding-top: 2rem; padding-bottom: 3rem; max-width: 1300px; }
+.block-container { padding-top: 4rem; padding-bottom: 3rem; max-width: 1300px; }
 h1, h2, h3 { letter-spacing: -0.02em; }
 
 .page-header { margin-bottom: 1.2rem; }

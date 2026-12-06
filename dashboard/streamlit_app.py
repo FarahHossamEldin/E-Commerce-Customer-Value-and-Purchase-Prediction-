@@ -1262,9 +1262,9 @@ def page_model_results():
     kpi_cards([
         ('Best model', BEST_MODEL, f"highest F1: {best['f1']:.3f}"),
         ('Precision', f"{best['precision'] * 100:.2f}%", f'random guessing: {random_precision:.2f}%'),
-        ('Better than random', f"+{best['better_than_random_pct']:.0f}%", 'precision vs. random'),
         ('Recall', f"{best['recall'] * 100:.0f}%", f"found {best['true_positive']} of {TEST_CAME_BACK} who came back"),
         ('Test customers', number(TEST_CUSTOMERS), f'{TEST_CAME_BACK} came back ({random_precision:.2f}%)'),
+        ('Better than random', f"+{best['better_than_random_pct']:.0f}%", 'precision vs. random'),
     ])
 
     with st.expander('How the models were trained'):

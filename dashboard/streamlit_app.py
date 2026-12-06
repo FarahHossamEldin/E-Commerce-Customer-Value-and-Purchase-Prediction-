@@ -1200,8 +1200,10 @@ def page_repeat_purchase():
                               hovertemplate='<b>%{x}</b><br>Repeat rate: %{y:.2f}%<br>Came back: %{customdata[1]:,} '
                                             'of %{customdata[0]:,} customers<extra></extra>')
             fig.add_hline(y=overall, line_dash='dash', line_color='#191919', line_width=1,
-                          annotation_text=f'all customers: {overall:.2f}%', annotation_position='top right')
+                          annotation_text=f'all customers<br>{overall:.2f}%', annotation_position='right')
+            # the label sits outside the plot (on the right), so it never covers a bar label
             fig.update_layout(title=f'Came back within 90 days, by {feature.lower()}', xaxis_title='',
+                              margin=dict(r=95),
                               yaxis_title='Repeat rate (%)', xaxis_type='category',
                               yaxis_range=[0, max(chosen['repeat_rate'].max(), 1.8) * 1.2])
             show_chart(fig, height=420)

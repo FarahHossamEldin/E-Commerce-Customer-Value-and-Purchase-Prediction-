@@ -22,7 +22,7 @@ An end-to-end data analytics and machine learning project focused on analyzing e
     >
   </a>
   <br>
-  <sub>Quick preview at 5× speed. Click the preview to watch the full 2:47 demo.</sub>
+  <sub>Quick preview at 5× speed. Check dashboard folder for the full 2:47 demo.</sub>
 </p>
 
 The dashboard has **9 interactive pages**, built with **Streamlit** and **Plotly**.

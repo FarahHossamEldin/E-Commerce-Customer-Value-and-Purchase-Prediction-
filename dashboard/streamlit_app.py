@@ -1283,6 +1283,48 @@ def page_model_results():
         st.dataframe(results[['model', 'best_parameters']], hide_index=True, width='stretch',
                      column_config={'model': 'Model', 'best_parameters': 'Best parameters (GridSearchCV)'})
 
+    # Where "+19%" comes from: how the customers are split, then the calculation step by step
+    section('Where does "better than random" come from?',
+            'How the customers were split, and how XGBoost is compared with random guessing.')
+    all_customers = 75320
+    train_customers = all_customers - TEST_CUSTOMERS
+    tp, fp = int(best['true_positive']), int(best['false_positive'])
+    left, right = st.columns([3, 2], gap='medium')
+    with left:
+        with st.container(border=True):
+            st.graphviz_chart(f'''
+                digraph {{
+                    bgcolor="transparent";
+                    node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="{BLUE}",
+                          fontname="sans-serif", fontsize=13, margin="0.3,0.12"];
+                    edge [color="{BLUE}", arrowsize=0.6];
+                    all   [label="Customers\\n{all_customers:,}", fillcolor="#e9f2fc"];
+                    train [label="Training: oldest 80%\\n{train_customers:,}"];
+                    test  [label="Testing: newest 20%\\n{TEST_CUSTOMERS:,}"];
+                    back  [label="Came back within 90 days\\n{TEST_CAME_BACK}", color="{ORANGE}"];
+                    all -> train;
+                    all -> test;
+                    test -> back;
+                }}''', width='stretch')
+    with right:
+        with st.container(border=True):
+            st.markdown(f"""
+**1. Random guessing**
+
+{TEST_CAME_BACK} / {TEST_CUSTOMERS:,} × 100 = **{random_precision:.2f}%**
+
+**2. XGBoost precision**
+
+TP / (TP + FP) × 100 = {tp} / ({tp} + {fp:,}) × 100 = **{best['precision'] * 100:.2f}%**
+
+**3. XGBoost vs. random guessing**
+
+{best['precision'] * 100:.2f} / {random_precision:.2f} = **{best['precision'] * 100 / random_precision:.2f}**
+
+So XGBoost's precision is **{best['better_than_random_pct']:.0f}% higher** than random guessing
+({best['precision'] * 100:.2f}% vs. {random_precision:.2f}%).
+""")
+
     section('Compare the five models', 'On the test data, for the customers who came back (class 1).')
     metrics = {
         'F1': ('f1', '%{y:.3f}'),

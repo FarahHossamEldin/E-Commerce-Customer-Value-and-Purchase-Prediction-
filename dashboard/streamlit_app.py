@@ -1308,18 +1308,23 @@ def page_model_results():
                 }}''', width='stretch')
     with right:
         with st.container(border=True):
-            st.markdown(f"""
+            # the divisions are written as fractions (LaTeX); {,} keeps the thousands comma without a space
+            test_n = f'{TEST_CUSTOMERS:,}'.replace(',', '{,}')
+            fp_n = f'{fp:,}'.replace(',', '{,}')
+            st.markdown(rf"""
 **1. Random guessing**
 
-{TEST_CAME_BACK} / {TEST_CUSTOMERS:,} × 100 = **{random_precision:.2f}%**
+$$\dfrac{{{TEST_CAME_BACK}}}{{{test_n}}} \times 100 = \mathbf{{{random_precision:.2f}\%}}$$
 
 **2. XGBoost precision**
 
-TP / (TP + FP) × 100 = {tp} / ({tp} + {fp:,}) × 100 = **{best['precision'] * 100:.2f}%**
+$$\dfrac{{\text{{TP}}}}{{\text{{TP}} + \text{{FP}}}} \times 100$$
+
+$$= \dfrac{{{tp}}}{{{tp} + {fp_n}}} \times 100 = \mathbf{{{best['precision'] * 100:.2f}\%}}$$
 
 **3. XGBoost vs. random guessing**
 
-{best['precision'] * 100:.2f} / {random_precision:.2f} = **{best['precision'] * 100 / random_precision:.2f}**
+$$\dfrac{{{best['precision'] * 100:.2f}}}{{{random_precision:.2f}}} = \mathbf{{{best['precision'] * 100 / random_precision:.2f}}}$$
 
 So XGBoost's precision is **{best['better_than_random_pct']:.0f}% higher** than random guessing
 ({best['precision'] * 100:.2f}% vs. {random_precision:.2f}%).
